@@ -3,6 +3,9 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navigation from "@/components/ui/Navigation";
+import Preloader from "@/components/ui/Preloader";
+import CustomCursor from "@/components/ui/CustomCursor";
+import NoiseOverlay from "@/components/ui/NoiseOverlay";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,13 +30,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased cursor-none`}
       suppressHydrationWarning
     >
       <body 
-        className="min-h-full flex flex-col bg-background text-foreground overflow-x-hidden"
+        className="min-h-full flex flex-col bg-background text-foreground overflow-x-hidden cursor-none"
         suppressHydrationWarning
       >
+        <Preloader />
+        <CustomCursor />
+        <NoiseOverlay />
         <SmoothScroll>
           <Navigation />
           {children}

@@ -1,27 +1,43 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import TextReveal from "@/components/animations/TextReveal";
 
 export default function DesignReveal() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const skewY = useTransform(scrollYProgress, [0, 0.5, 1], [5, 0, -5]);
+
   return (
-    <section id="design" className="relative w-full min-h-[150vh] flex items-center justify-start px-6 lg:px-24">
-      <motion.div
-        initial={{ opacity: 0, x: -100 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, margin: "-20%" }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        className="max-w-2xl"
+    <section ref={ref} id="design" className="relative w-full min-h-[100vh] flex items-center justify-center py-20">
+      <motion.div 
+        style={{ y, skewY }} 
+        className="max-w-screen-xl mx-auto px-6 text-center"
       >
-        <h2 className="font-display text-4xl md:text-7xl font-bold uppercase tracking-tighter text-white mb-6">
-          Designed By <br />
-          <span className="text-[var(--color-lambo-titanium)]">Obsession</span>
-        </h2>
+        <TextReveal className="font-display text-4xl md:text-7xl font-bold uppercase tracking-widest text-white leading-tight justify-center">
+          Obsessive Design
+        </TextReveal>
+        <TextReveal delay={0.2} className="font-display text-4xl md:text-7xl font-bold uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white/50 to-white/10 leading-tight justify-center mt-2">
+          Uncompromising Form
+        </TextReveal>
         
-        <div className="space-y-6 text-xl font-sans text-white/60 font-light">
-          <p>Every line cuts through the air.</p>
-          <p>Every surface serves a purpose.</p>
-          <p className="text-white/90 font-medium">A sculpture shaped by pure performance.</p>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12 max-w-2xl mx-auto"
+        >
+          <p className="font-sans text-lg md:text-xl text-white/60 font-light leading-relaxed">
+            Every line, every angle, every surface of the Revuelto is dictated by a single, unwavering pursuit: absolute aerodynamic efficiency. It is the purest expression of Lamborghini DNA, sculpted by the wind.
+          </p>
+        </motion.div>
       </motion.div>
     </section>
   );

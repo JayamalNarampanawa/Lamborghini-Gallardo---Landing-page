@@ -19,19 +19,25 @@ export default function Button({ children, variant = "primary", className, ...pr
     const { height, width, left, top } = ref.current!.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);
     const middleY = clientY - (top + height / 2);
-    setPosition({ x: middleX * 0.1, y: middleY * 0.1 });
+    setPosition({ x: middleX * 0.15, y: middleY * 0.15 });
   };
 
   const reset = () => {
     setPosition({ x: 0, y: 0 });
   };
 
-  const baseStyles = "relative overflow-hidden px-8 py-3 rounded-full font-display uppercase tracking-wider text-sm transition-all duration-300 backdrop-blur-md border";
+  const baseStyles = "relative overflow-hidden px-8 py-3 rounded-full font-display uppercase tracking-wider text-sm transition-all duration-300 backdrop-blur-md border group";
   
   const variants = {
-    primary: "border-[var(--color-lambo-green)] text-white hover:text-black hover:bg-[var(--color-lambo-green)] hover:shadow-[0_0_20px_var(--color-lambo-green)]",
-    secondary: "border-white/20 text-white hover:border-white hover:bg-white/10",
-    ghost: "border-transparent text-white/70 hover:text-white hover:bg-white/5"
+    primary: "border-[var(--color-lambo-green)] text-white hover:text-black shadow-[0_0_10px_rgba(166,255,0,0.1)]",
+    secondary: "border-white/20 text-white hover:border-white hover:text-black",
+    ghost: "border-transparent text-white/70 hover:text-white"
+  };
+
+  const sweepColors = {
+    primary: "bg-[var(--color-lambo-green)]",
+    secondary: "bg-white",
+    ghost: "bg-white/10"
   };
 
   return (
@@ -44,7 +50,8 @@ export default function Button({ children, variant = "primary", className, ...pr
       className={cn(baseStyles, variants[variant], className)}
       {...props}
     >
-      <span className="relative z-10">{children}</span>
+      <div className={cn("absolute inset-0 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]", sweepColors[variant])} />
+      <span className="relative z-10 block mix-blend-difference text-white group-hover:text-black">{children}</span>
     </motion.button>
   );
 }
